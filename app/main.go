@@ -11,31 +11,43 @@ import (
 var _ = fmt.Print
 
 func main() {
-	// TODO: Uncomment the code below to pass the first stage
-	//fmt.Print("$ ")
-
-	// Captures the user's command in the "command" variable
-	//command, _ := bufio.NewReader(os.Stdin).ReadString('\n')
-
-	// Prints the "<command>: command not found" message
-	//commandStr := command[:len(command) - 1]
-	//fmt.Println(commandStr + ": command not found")
-
 
 	reader := bufio.NewReader(os.Stdin)
 
 	for {
 		fmt.Print("$ ")
 
+		builtInCommandfound := false
+		
 		command, _ := reader.ReadString('\n')
 
+		// exit command
 		command = strings.TrimSpace(command)
 		if command == "exit" {
 			break
 		}
-
+		
+		// echo command
 		if strings.HasPrefix(command, "echo ") {
 			fmt.Println(command[5:])
+
+		// type command
+		} else if strings.HasPrefix(command, "type ") {
+			builtInCommands := []string{"exit", "echo", "type"}
+			stringToCompare := command[5:]
+
+			for _, value := range builtInCommands {
+				if value == stringToCompare {
+					builtInCommandfound = true
+				}
+			}
+
+			if builtInCommandfound == true {
+				fmt.Println(stringToCompare + " is a shell builtin")
+			} else {
+				fmt.Println(stringToCompare + ": not found")
+			}
+
 		} else {
 			fmt.Println(command +": command not found")
 		}
