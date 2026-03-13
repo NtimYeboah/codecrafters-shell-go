@@ -11,12 +11,23 @@ var _ = fmt.Print
 
 func main() {
 	// TODO: Uncomment the code below to pass the first stage
-	fmt.Print("$ ")
+	//fmt.Print("$ ")
 
 	// Captures the user's command in the "command" variable
-	command, _ := bufio.NewReader(os.Stdin).ReadString('\n')
+	//command, _ := bufio.NewReader(os.Stdin).ReadString('\n')
 
 	// Prints the "<command>: command not found" message
-	commandStr := command[:len(command) - 1]
-	fmt.Println(commandStr + ": command not found")
+	//commandStr := command[:len(command) - 1]
+	//fmt.Println(commandStr + ": command not found")
+
+
+	reader := bufio.NewReader(os.Stdin)
+
+	for {
+		fmt.Print("$ ")
+
+		command, _ := reader.ReadString('\n')
+
+		fmt.Println(command[:len(command)-1] + ": command not found")
+	}
 }
