@@ -72,7 +72,7 @@ func main() {
 				// If no executable is found in any directory, print <command>: not found.
 			}
 		} else {
-			fmt.Println(command +": command not found4")
+			fmt.Println(command +": command not found")
 		}
 	}
 }
