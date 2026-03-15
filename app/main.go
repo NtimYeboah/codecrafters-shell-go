@@ -74,17 +74,17 @@ func main() {
 			// check whether the command is executable
 			commandWithArgs := strings.Fields(command)
 			command := commandWithArgs[0]
-			argsString := strings.Join(commandWithArgs[1:], " ")
+			argsString := commandWithArgs[1:]
 
 			isExecutable, _ := isExecutable(command)
 			if isExecutable {
-				cmd := exec.Command(command, argsString)
+				cmd := exec.Command(command, argsString...)
 				output, err := cmd.CombinedOutput()
 				if err != nil {
 					panic(err)
 				}
 
-				fmt.Println(string(output))
+				fmt.Print(string(output))
 			} else {
 				fmt.Println(command +": command not found")
 			}
