@@ -8,9 +8,6 @@ import (
 	"strings"
 )
 
-// Ensures gofmt doesn't remove the "fmt" import in stage 1 (feel free to remove this!)
-var _ = fmt.Print
-
 func main() {
 
 	reader := bufio.NewReader(os.Stdin)
@@ -72,7 +69,41 @@ func main() {
 				// If no executable is found in any directory, print <command>: not found.
 			}
 		} else {
-			fmt.Println(command +": command not found")
+			// get the command
+			// break the command and get the first string
+			// check whether the command is executable
+			commandWithArgs := strings.Fields(command)
+			command := commandWithArgs[0]
+			argsString := strings.Join(commandWithArgs[1:], " ")
+
+			isExecutable, _ := isExecutable(command)
+			if isExecutable {
+				cmd := exec.Command(command, argsString)
+				output, err := cmd.CombinedOutput()
+				if err != nil {
+					panic(err)
+				}
+
+				fmt.Println(string(output))
+			} else {
+				fmt.Println(command +": command not found")
+			}
 		}
 	}
+}
+
+func isExecutable(commandPath string) (bool, error) {
+	path, err := exec.LookPath(commandPath)
+
+	if err != nil {
+		return false, err
+	}
+
+	info, err := os.Stat(path)
+
+	if err != nil {
+		return false, err
+	}
+
+	return info.Mode() & 0111 != 0, nil
 }
